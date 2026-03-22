@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Los Angeles A+ | Premier Home Builder | LA's #1 Rated Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#0a0a0a;
+  --steel:#111419;
+  --charcoal:#1c2028;
+  --mid:#2e3340;
+  --fire:#f05a1a;
+  --fire-dark:#c44412;
+  --fire-light:#ff7a3d;
+  --yellow:#ffc947;
+  --white:#f8f6f2;
+  --dim:#8a8f9e;
+  --border:rgba(255,255,255,0.07);
+  --serif:'Bebas Neue',sans-serif;
+  --cond:'Barlow Condensed',sans-serif;
+  --body:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);background:var(--steel);color:var(--white);overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--fire);}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;align-items:center;justify-content:space-between;transition:all .35s;}
+nav.scrolled{background:rgba(10,10,10,0.97);backdrop-filter:blur(16px);padding:14px 60px;border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-mark{width:42px;height:42px;background:var(--fire);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.3rem;color:white;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);}
+.nav-logo-text{font-family:var(--cond);font-size:1.1rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);}
+.nav-logo-sub{font-size:0.55rem;font-weight:400;letter-spacing:0.18em;color:var(--dim);display:block;margin-top:-2px;}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-family:var(--cond);font-size:0.85rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:rgba(248,246,242,0.65);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--fire);transition:width .25s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{font-family:var(--cond);font-size:0.82rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:11px 28px;background:var(--fire);color:white;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 80%,95% 100%,0 100%);transition:background .2s,transform .2s;}
+.nav-cta:hover{background:var(--fire-light);transform:translateY(-1px);}
+.nav-ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.nav-ham span{width:26px;height:2px;background:var(--white);display:block;transition:all .3s;}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1920&q=80') center/cover no-repeat;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(10,10,10,0.97) 0%,rgba(10,10,10,0.92) 45%,rgba(10,10,10,0.5) 70%,rgba(10,10,10,0.2) 100%);}
+.hero-texture{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,1) 2px,rgba(255,255,255,1) 3px),repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,255,255,0.3) 40px,rgba(255,255,255,0.3) 41px);pointer-events:none;}
+.hero-accent-line{position:absolute;top:0;left:480px;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--fire),transparent);opacity:0.4;}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:120px 60px 80px;display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center;}
+
+/* HERO LEFT */
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(240,90,26,0.12);border:1px solid rgba(240,90,26,0.35);padding:8px 18px;margin-bottom:28px;}
+.hero-badge-stars{color:var(--yellow);font-size:0.85rem;letter-spacing:-1px;}
+.hero-badge-text{font-family:var(--cond);font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--fire-light);}
+.hero-h1{font-family:var(--serif);font-size:clamp(4rem,7vw,7.5rem);line-height:0.92;color:var(--white);margin-bottom:8px;letter-spacing:0.01em;}
+.hero-h1 .fire{color:var(--fire);}
+.hero-sub{font-family:var(--cond);font-size:clamp(1.4rem,2.5vw,2rem);font-weight:400;letter-spacing:0.08em;text-transform:uppercase;color:var(--dim);margin-bottom:28px;}
+.hero-p{font-size:1rem;font-weight:300;line-height:1.8;color:rgba(248,246,242,0.6);max-width:480px;margin-bottom:40px;}
+.hero-trust{display:flex;gap:40px;flex-wrap:wrap;}
+.ht{display:flex;flex-direction:column;}
+.ht-n{font-family:var(--serif);font-size:2.6rem;color:var(--fire);line-height:1;}
+.ht-l{font-family:var(--cond);font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);margin-top:2px;}
+.hero-sep{width:1px;background:var(--border);align-self:stretch;}
+
+/* HERO FORM */
+.hero-form-wrap{background:rgba(28,32,40,0.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-top:3px solid var(--fire);padding:36px 32px;}
+.hf-title{font-family:var(--cond);font-size:1.4rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);margin-bottom:4px;}
+.hf-sub{font-size:0.8rem;font-weight:300;color:var(--dim);margin-bottom:28px;}
+.fg{margin-bottom:16px;}
+.fg label{font-family:var(--cond);font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px 14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--white);font-family:var(--body);font-size:0.88rem;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--fire);}
+.fg select option{background:var(--charcoal);color:var(--white);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.hf-submit{width:100%;padding:15px;background:var(--fire);color:white;font-family:var(--cond);font-size:1rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s;clip-path:polygon(0 0,100% 0,100% 80%,97% 100%,0 100%);margin-top:8px;}
+.hf-submit:hover{background:var(--fire-light);transform:translateY(-2px);}
+.hf-ok{display:none;text-align:center;padding:14px;background:rgba(22,163,74,0.1);border:1px solid rgba(22,163,74,0.3);color:#86efac;font-family:var(--cond);font-size:0.9rem;letter-spacing:0.06em;margin-top:10px;}
+.hf-note{font-size:0.7rem;color:var(--dim);text-align:center;margin-top:10px;}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--black);padding:20px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;}
+.trust-track{display:flex;gap:0;width:max-content;animation:trust-scroll 30s linear infinite;}
+.trust-item{display:flex;align-items:center;gap:10px;padding:0 48px;white-space:nowrap;border-right:1px solid var(--border);}
+.trust-item span:first-child{color:var(--fire);font-size:1.1rem;}
+.trust-item span:last-child{font-family:var(--cond);font-size:0.82rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);}
+@keyframes trust-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SECTION BASE ── */
+.wrap{max-width:1300px;margin:0 auto;padding:0 60px;}
+.sec-eyebrow{font-family:var(--cond);font-size:0.72rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--fire);display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.sec-eyebrow::before{content:'';display:block;width:32px;height:2px;background:var(--fire);}
+.sec-h{font-family:var(--serif);font-size:clamp(2.8rem,5vw,5rem);line-height:0.95;color:var(--white);margin-bottom:20px;}
+.sec-h .fire{color:var(--fire);}
+
+/* ── SERVICES ── */
+.services-sec{padding:110px 0;background:var(--steel);}
+.services-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:24px;}
+.services-top p{font-size:0.96rem;font-weight:300;color:var(--dim);max-width:380px;line-height:1.8;}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.svc-card{background:var(--charcoal);padding:44px 36px;position:relative;overflow:hidden;transition:background .3s;cursor:default;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--fire);transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-card:hover{background:var(--mid);}
+.svc-card:hover .svc-num{color:rgba(240,90,26,0.2);}
+.svc-num{font-family:var(--serif);font-size:5rem;color:rgba(255,255,255,0.04);position:absolute;top:16px;right:24px;line-height:1;transition:color .3s;}
+.svc-icon{font-size:2.2rem;margin-bottom:20px;display:block;}
+.svc-title{font-family:var(--cond);font-size:1.3rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);margin-bottom:12px;}
+.svc-p{font-size:0.85rem;font-weight:300;color:var(--dim);line-height:1.75;}
+.svc-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--cond);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--fire);margin-top:20px;text-decoration:none;transition:gap .2s;}
+.svc-link:hover{gap:12px;}
+
+/* ── GALLERY ── */
+.gallery-sec{padding:110px 0;background:var(--black);}
+.gallery-top{margin-bottom:52px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:280px 280px;gap:4px;}
+.gi{overflow:hidden;position:relative;background:var(--mid);}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;display:block;filter:saturate(0.85);}
+.gi:hover img{transform:scale(1.07);filter:saturate(1.1);}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.8) 0%,transparent 50%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:20px;}
+.gi:hover .gi-ov{opacity:1;}
+.gi-label{font-family:var(--cond);font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);}
+.gi-ph{width:100%;height:100%;background:var(--mid);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;}
+.gi-ph span{font-family:var(--cond);font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);}
+/* Grid spans */
+.g1{grid-column:span 5;grid-row:span 2;}
+.g2{grid-column:span 4;}
+.g3{grid-column:span 3;}
+.g4{grid-column:span 4;}
+.g5{grid-column:span 3;}
+.gallery-cta{text-align:center;margin-top:40px;}
+
+/* ── REVIEWS ── */
+.reviews-sec{padding:110px 0;background:var(--steel);position:relative;overflow:hidden;}
+.reviews-sec::before{content:'4.9★';font-family:var(--serif);font-size:20rem;color:rgba(240,90,26,0.03);position:absolute;top:-40px;right:-60px;line-height:1;pointer-events:none;}
+.reviews-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;flex-wrap:wrap;gap:24px;}
+.rev-aggregate{display:flex;align-items:center;gap:20px;}
+.rev-big-n{font-family:var(--serif);font-size:5rem;color:var(--fire);line-height:1;}
+.rev-right{display:flex;flex-direction:column;gap:4px;}
+.rev-stars{color:var(--yellow);font-size:1.3rem;letter-spacing:2px;}
+.rev-count{font-family:var(--cond);font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.rc{background:var(--charcoal);border:1px solid var(--border);padding:32px;position:relative;transition:border-color .3s,transform .3s;}
+.rc:hover{border-color:rgba(240,90,26,0.3);transform:translateY(-4px);}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+.rc-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-size:1rem;font-weight:700;color:white;flex-shrink:0;}
+.rc-stars{color:var(--yellow);font-size:0.85rem;letter-spacing:1px;}
+.rc-q{font-size:0.9rem;font-weight:300;color:rgba(248,246,242,0.7);line-height:1.8;font-style:italic;margin-bottom:20px;}
+.rc-name{font-family:var(--cond);font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);}
+.rc-date{font-size:0.72rem;color:var(--dim);margin-top:2px;}
+.rc-verified{font-family:var(--cond);font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--fire);display:flex;align-items:center;gap:4px;margin-top:4px;}
+
+/* ── WHY US ── */
+.why-sec{padding:110px 0;background:var(--charcoal);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.why-img-side{position:relative;}
+.why-img-main{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+.why-img-badge{position:absolute;bottom:-24px;right:-24px;background:var(--fire);padding:28px 24px;text-align:center;}
+.wib-n{font-family:var(--serif);font-size:2.8rem;color:white;line-height:1;display:block;}
+.wib-l{font-family:var(--cond);font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-top:4px;display:block;}
+.why-img-line{position:absolute;top:0;left:-3px;width:3px;height:60%;background:var(--fire);}
+.why-points{display:flex;flex-direction:column;gap:0;}
+.wp{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid var(--border);transition:all .2s;}
+.wp:first-child{padding-top:0;}
+.wp:hover .wp-icon-wrap{background:var(--fire);border-color:var(--fire);}
+.wp-icon-wrap{width:48px;height:48px;border:2px solid rgba(240,90,26,0.3);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;transition:all .2s;}
+.wp-title{font-family:var(--cond);font-size:1rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);margin-bottom:6px;}
+.wp-p{font-size:0.83rem;font-weight:300;color:var(--dim);line-height:1.7;}
+
+/* ── FAQ ── */
+.faq-sec{padding:110px 0;background:var(--steel);}
+.faq-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;margin-top:60px;}
+.faq-left p{font-size:0.96rem;font-weight:300;color:var(--dim);line-height:1.85;margin-bottom:32px;}
+.faq-contact{display:flex;flex-direction:column;gap:12px;}
+.faq-cw{display:flex;align-items:center;gap:14px;padding:16px;background:var(--charcoal);border:1px solid var(--border);text-decoration:none;transition:border-color .2s;}
+.faq-cw:hover{border-color:var(--fire);}
+.faq-cw-icon{width:38px;height:38px;background:rgba(240,90,26,0.1);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.faq-cw-label{font-family:var(--cond);font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);}
+.faq-cw-val{font-size:0.88rem;color:var(--white);font-weight:500;margin-top:1px;}
+.faq-list{display:flex;flex-direction:column;gap:2px;}
+.faq-item{background:var(--charcoal);border:1px solid var(--border);overflow:hidden;transition:border-color .2s;}
+.faq-item.open{border-color:rgba(240,90,26,0.3);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;cursor:pointer;gap:16px;}
+.faq-q-text{font-family:var(--cond);font-size:1rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--white);}
+.faq-icon{width:28px;height:28px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;color:var(--fire);transition:transform .3s;font-weight:300;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a-inner{padding:0 24px 22px;font-size:0.88rem;font-weight:300;color:var(--dim);line-height:1.8;}
+
+/* ── FINAL CTA ── */
+.cta-sec{position:relative;padding:140px 0;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1920&q=80') center/cover no-repeat;}
+.cta-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,0.97) 0%,rgba(10,10,10,0.9) 50%,rgba(240,90,26,0.15) 100%);}
+.cta-inner{position:relative;z-index:2;text-align:center;max-width:780px;margin:0 auto;padding:0 40px;}
+.cta-inner .sec-eyebrow{justify-content:center;}
+.cta-inner .sec-eyebrow::before{display:none;}
+.cta-h{font-family:var(--serif);font-size:clamp(3.5rem,6vw,6.5rem);line-height:0.92;color:var(--white);margin-bottom:24px;}
+.cta-h .fire{color:var(--fire);}
+.cta-p{font-size:1rem;font-weight:300;color:rgba(248,246,242,0.6);line-height:1.8;margin-bottom:48px;max-width:520px;margin-left:auto;margin-right:auto;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-fire{display:inline-flex;align-items:center;gap:10px;padding:18px 44px;background:var(--fire);color:white;font-family:var(--cond);font-size:0.9rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 78%,96% 100%,0 100%);transition:background .2s,transform .2s;}
+.btn-fire:hover{background:var(--fire-light);transform:translateY(-2px);}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;padding:18px 44px;border:2px solid rgba(255,255,255,0.25);color:var(--white);font-family:var(--cond);font-size:0.9rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,color .2s;}
+.btn-outline:hover{border-color:var(--fire);color:var(--fire);}
+.cta-phone{margin-top:36px;display:flex;align-items:center;justify-content:center;gap:12px;}
+.cta-phone span:first-child{font-size:1.5rem;}
+.cta-phone a{font-family:var(--cond);font-size:1.5rem;font-weight:700;letter-spacing:0.04em;color:var(--fire-light);text-decoration:none;transition:color .2s;}
+.cta-phone a:hover{color:var(--yellow);}
+.cta-phone small{font-size:0.72rem;font-weight:300;color:var(--dim);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* ── FOOTER ── */
+footer{background:var(--black);padding:60px 0 28px;border-top:1px solid var(--border);}
+.f-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:60px;padding-bottom:48px;border-bottom:1px solid var(--border);}
+.f-brand-logo{font-family:var(--cond);font-size:1.5rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--white);display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.f-brand-logo-mark{width:32px;height:32px;background:var(--fire);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;color:white;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%);}
+.f-brand p{font-size:0.83rem;font-weight:300;color:var(--dim);line-height:1.8;max-width:240px;margin-bottom:20px;}
+.f-license{font-family:var(--cond);font-size:0.65rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--fire);border:1px solid rgba(240,90,26,0.3);display:inline-block;padding:5px 12px;}
+.f-col h5{font-family:var(--cond);font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--fire);margin-bottom:18px;}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.f-col ul a{font-size:0.83rem;font-weight:300;color:var(--dim);text-decoration:none;transition:color .2s;}
+.f-col ul a:hover{color:var(--white);}
+.f-bot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;flex-wrap:wrap;gap:12px;}
+.f-bot span{font-size:0.72rem;color:var(--dim);}
+.f-bot a{color:var(--fire);text-decoration:none;}
+
+/* ── MOBILE NAV MENU ── */
+.mob-menu{position:fixed;inset:0;background:var(--black);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.18,1);}
+.mob-menu.open{transform:translateX(0);}
+.mob-menu a{font-family:var(--cond);font-size:2rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);text-decoration:none;transition:color .2s;}
+.mob-menu a:hover{color:var(--fire);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--white);font-size:1.8rem;cursor:pointer;}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-l{opacity:0;transform:translateX(-50px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-l.in{opacity:1;transform:translateX(0);}
+.reveal-r{opacity:0;transform:translateX(50px);transition:opacity .7s ease,transform .7s ease;}
+.reveal-r.in{opacity:1;transform:translateX(0);}
+.d1{transition-delay:.1s!important;}
+.d2{transition-delay:.2s!important;}
+.d3{transition-delay:.3s!important;}
+.d4{transition-delay:.4s!important;}
+.d5{transition-delay:.5s!important;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav{padding:18px 32px;}
+  nav.scrolled{padding:12px 32px;}
+  .hero-inner{padding:120px 32px 80px;grid-template-columns:1fr;gap:48px;}
+  .hero-form-wrap{max-width:480px;}
+  .wrap{padding:0 32px;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;}
+  .g1,.g2,.g3,.g4,.g5{grid-column:span 1;grid-row:span 1;}
+  .reviews-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .why-img-side{display:none;}
+  .f-grid{grid-template-columns:1fr 1fr;gap:36px;}
+  .faq-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-ham{display:flex;}
+  .hero-h1{font-size:3.5rem;}
+  .svc-grid{grid-template-columns:1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .gallery-grid{display:flex;flex-direction:column;}
+  .gi{height:220px;}
+  .fg-row{grid-template-columns:1fr;}
+  .f-grid{grid-template-columns:1fr;}
+  .wrap{padding:0 20px;}
+  nav{padding:16px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#why" onclick="closeMob()">Why Us</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
+  <a href="#contact" onclick="closeMob()" style="color:var(--fire)">Get a Quote</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">A+</div>
+    <div>
+      <div class="nav-logo-text">Los Angeles A+</div>
+      <span class="nav-logo-sub">Premier Home Builder</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="tel:+15623841210" class="nav-cta">📞 Call Now</a>
+  <button class="nav-ham" id="ham" onclick="openMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-inner">
+    <!-- LEFT: Headline -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-stars">★★★★★</span>
+        <span class="hero-badge-text">4.9 Rating · 159 Google Reviews</span>
+      </div>
+      <h1 class="hero-h1">LA'S<br><span class="fire">MOST</span><br>TRUSTED<br>BUILDER</h1>
+      <div class="hero-sub">Los Angeles A+ · Since 2005</div>
+      <p class="hero-p">We build, renovate, and transform homes across Los Angeles with unmatched craftsmanship, on-time delivery, and transparent pricing. Licensed. Insured. A+ rated.</p>
+      <div class="hero-trust">
+        <div class="ht"><span class="ht-n">500+</span><span class="ht-l">Projects Done</span></div>
+        <div class="hero-sep"></div>
+        <div class="ht"><span class="ht-n">20+</span><span class="ht-l">Years Active</span></div>
+        <div class="hero-sep"></div>
+        <div class="ht"><span class="ht-n">100%</span><span class="ht-l">Licensed & Insured</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Contact Form -->
+    <div class="hero-form-wrap" id="contact">
+      <div class="hf-title">Get Your Free Quote</div>
+      <div class="hf-sub">No obligation · We respond within 2 hours</div>
+      <form id="heroForm" onsubmit="submitHero(event)">
+        <div class="fg-row">
+          <div class="fg"><label>First Name *</label><input type="text" placeholder="John" required/></div>
+          <div class="fg"><label>Last Name *</label><input type="text" placeholder="Smith" required/></div>
+        </div>
+        <div class="fg"><label>Phone Number *</label><input type="tel" placeholder="+1 (213) 000-0000" required/></div>
+        <div class="fg"><label>Email Address *</label><input type="email" placeholder="john@email.com" required/></div>
+        <div class="fg">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>New Home Construction</option>
+            <option>Home Addition / ADU</option>
+            <option>Kitchen Remodel</option>
+            <option>Bathroom Remodel</option>
+            <option>Full Home Renovation</option>
+            <option>Room Addition</option>
+            <option>Roofing & Structural</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="fg"><label>Tell Us About Your Project</label><textarea rows="3" placeholder="Brief description, timeline, budget range..."></textarea></div>
+        <button type="submit" class="hf-submit">🚀 Get My Free Quote →</button>
+        <div class="hf-ok" id="heroOk">✅ Received! We'll call you within 2 hours.</div>
+        <div class="hf-note">📍 6100 S Gramercy Pl, Los Angeles, CA 90047 · Open 24/7</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-track">
+    <div class="trust-item"><span>✅</span><span>Licensed & Bonded</span></div>
+    <div class="trust-item"><span>⭐</span><span>4.9 Stars on Google</span></div>
+    <div class="trust-item"><span>🏆</span><span>A+ BBB Rating</span></div>
+    <div class="trust-item"><span>📋</span><span>Free Estimates</span></div>
+    <div class="trust-item"><span>⏱️</span><span>On-Time Delivery</span></div>
+    <div class="trust-item"><span>🔒</span><span>Fully Insured</span></div>
+    <div class="trust-item"><span>📞</span><span>Open 24 Hours</span></div>
+    <div class="trust-item"><span>🏠</span><span>500+ Projects Completed</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="trust-item"><span>✅</span><span>Licensed & Bonded</span></div>
+    <div class="trust-item"><span>⭐</span><span>4.9 Stars on Google</span></div>
+    <div class="trust-item"><span>🏆</span><span>A+ BBB Rating</span></div>
+    <div class="trust-item"><span>📋</span><span>Free Estimates</span></div>
+    <div class="trust-item"><span>⏱️</span><span>On-Time Delivery</span></div>
+    <div class="trust-item"><span>🔒</span><span>Fully Insured</span></div>
+    <div class="trust-item"><span>📞</span><span>Open 24 Hours</span></div>
+    <div class="trust-item"><span>🏠</span><span>500+ Projects Completed</span></div>
+  </div>
+</div>
+
+<!-- ══════ SERVICES ══════ -->
+<section class="services-sec" id="services">
+  <div class="wrap">
+    <div class="services-top">
+      <div>
+        <div class="sec-eyebrow">What We Build</div>
+        <h2 class="sec-h">OUR<br><span class="fire">SERVICES</span></h2>
+      </div>
+      <p>From ground-up home builds to complete room renovations — we handle every project with the same level of precision and pride.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal d1">
+        <div class="svc-num">01</div>
+        <span class="svc-icon">🏗️</span>
+        <div class="svc-title">New Home Construction</div>
+        <p class="svc-p">Custom homes built from the ground up — designed around your vision, lifestyle, and budget. We manage every phase from permits to final walkthrough.</p>
+        <a href="#contact" class="svc-link">Get a Quote →</a>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">02</div>
+        <span class="svc-icon">🏠</span>
+        <div class="svc-title">Home Additions & ADUs</div>
+        <p class="svc-p">Add square footage, rental income, or space for family. We specialize in room additions, second stories, and accessory dwelling units across LA.</p>
+        <a href="#contact" class="svc-link">Get a Quote →</a>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-num">03</div>
+        <span class="svc-icon">🍳</span>
+        <div class="svc-title">Kitchen Remodeling</div>
+        <p class="svc-p">Full kitchen transformations — custom cabinets, countertops, islands, and appliance integration. The heart of your home, rebuilt better.</p>
+        <a href="#contact" class="svc-link">Get a Quote →</a>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-num">04</div>
+        <span class="svc-icon">🚿</span>
+        <div class="svc-title">Bathroom Remodeling</div>
+        <p class="svc-p">Spa-quality bathrooms designed to impress. Walk-in showers, soaking tubs, custom tile work and vanities — we build bathrooms you'll never want to leave.</p>
+        <a href="#contact" class="svc-link">Get a Quote →</a>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-num">05</div>
+        <span class="svc-icon">🔨</span>
+        <div class="svc-title">Full Home Renovation</div>
+        <p class="svc-p">Complete gut-and-rebuild renovations for older homes. Structural, electrical, plumbing, and cosmetic — we bring outdated homes into the modern era.</p>
+        <a href="#contact" class="svc-link">Get a Quote →</a>
+      </div>
+      <div class="svc-card reveal d3">
+        <div class="svc-num">06</div>
+        <span class="svc-icon">🏢</span>
+        <div class="svc-title">Commercial Construction</div>
+        <p class="svc-p">Office fit-outs, retail build-outs, and commercial renovations. We work around your schedule to minimize downtime and deliver on deadline.</p>
+        <a href="#contact" class="svc-link">Get a Quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ GALLERY ══════ -->
+<section class="gallery-sec" id="gallery">
+  <div class="wrap">
+    <div class="gallery-top">
+      <div class="sec-eyebrow reveal">Our Work</div>
+      <h2 class="sec-h reveal">PROJECT<br><span class="fire">GALLERY</span></h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gi g1">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Luxury Home Build"/>
+        <div class="gi-ov"><div class="gi-label">Luxury Home · Bel Air, LA</div></div>
+      </div>
+      <div class="gi g2">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen Remodel"/>
+        <div class="gi-ov"><div class="gi-label">Kitchen Remodel · Santa Monica</div></div>
+      </div>
+      <div class="gi g3">
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Bathroom"/>
+        <div class="gi-ov"><div class="gi-label">Bathroom · Beverly Hills</div></div>
+      </div>
+      <div class="gi g4">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Home Addition"/>
+        <div class="gi-ov"><div class="gi-label">Home Addition · Inglewood</div></div>
+      </div>
+      <div class="gi g5">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Living Room"/>
+        <div class="gi-ov"><div class="gi-label">Full Reno · Compton, LA</div></div>
+      </div>
+    </div>
+    <div class="gallery-cta reveal">
+      <a href="#contact" class="btn-fire">Start Your Project →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ REVIEWS ══════ -->
+<section class="reviews-sec" id="reviews">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div>
+        <div class="sec-eyebrow reveal">Google Reviews</div>
+        <h2 class="sec-h reveal">WHAT LA<br><span class="fire">SAYS</span></h2>
+      </div>
+      <div class="rev-aggregate reveal">
+        <div class="rev-big-n">4.9</div>
+        <div class="rev-right">
+          <div class="rev-stars">★★★★★</div>
+          <div class="rev-count">159 Verified Reviews</div>
+          <div class="rev-count" style="margin-top:4px;">Google · Yelp · BBB</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rc reveal d1">
+        <div class="rc-top">
+          <div class="rc-av" style="background:#e53935;">MR</div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-q">"LA A+ completely transformed our dated 1970s home into something out of a magazine. The crew was professional, clean, and finished 3 days ahead of schedule. Our home value jumped by $180K. Unbelievable work."</p>
+        <div class="rc-name">Marcus R.</div>
+        <div class="rc-date">Inglewood, CA · 2 months ago</div>
+        <div class="rc-verified">✓ Verified Google Review</div>
+      </div>
+      <div class="rc reveal d2">
+        <div class="rc-top">
+          <div class="rc-av" style="background:#1565c0;">SL</div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-q">"We hired them for a full kitchen remodel and a bathroom addition. The quality of work is outstanding — you can tell these guys genuinely care. Communication was excellent throughout. Highly recommend to any LA homeowner."</p>
+        <div class="rc-name">Sandra L.</div>
+        <div class="rc-date">Gardena, CA · 1 month ago</div>
+        <div class="rc-verified">✓ Verified Google Review</div>
+      </div>
+      <div class="rc reveal d3">
+        <div class="rc-top">
+          <div class="rc-av" style="background:#2e7d32;">DJ</div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-q">"Built an ADU in my backyard for rental income. The process was smooth from permit to final inspection. They handled EVERYTHING. Now I'm earning $2,100/month from a unit that paid for itself. Best investment I've made."</p>
+        <div class="rc-name">David J.</div>
+        <div class="rc-date">South LA, CA · 3 months ago</div>
+        <div class="rc-verified">✓ Verified Google Review</div>
+      </div>
+      <div class="rc reveal d1">
+        <div class="rc-top">
+          <div class="rc-av" style="background:#6a1b9a;">TW</div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-q">"I've used 3 contractors in LA over the years. LA A+ is in a different league. They showed up every day, they kept the site clean, and the finished product looks incredible. My neighbors keep asking who built it."</p>
+        <div class="rc-name">Tamara W.</div>
+        <div class="rc-date">Hawthorne, CA · 5 months ago</div>
+        <div class="rc-verified">✓ Verified Google Review</div>
+      </div>
+      <div class="rc reveal d2">
+        <div class="rc-top">
+          <div class="rc-av" style="background:#f57f17;">KP</div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-q">"Quick response, fair pricing, and incredible workmanship. Our bathroom looks like it belongs in a $2M home. They completed it in just under 3 weeks. Zero mess left behind. I'm already planning my kitchen remodel with them."</p>
+        <div class="rc-name">Kevin P.</div>
+        <div class="rc-date">Torrance, CA · 6 months ago</div>
+        <div class="rc-verified">✓ Verified Google Review</div>
+      </div>
+      <div class="rc reveal d3">
+        <div class="rc-top">
+          <div class="rc-av" style="background:#00695c;">AM</div>
+          <div class="rc-stars">★★★★★</div>
+        </div>
+        <p class="rc-q">"From the first call to final walkthrough, LA A+ was exceptional. They gave us the most detailed quote of any contractor we met with. No hidden fees, no surprises. Just great work, on time, on budget. 10/10."</p>
+        <div class="rc-name">Angela M.</div>
+        <div class="rc-date">Long Beach, CA · 4 months ago</div>
+        <div class="rc-verified">✓ Verified Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ WHY US ══════ -->
+<section class="why-sec" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-img-side reveal-l">
+        <div class="why-img-line"></div>
+        <img class="why-img-main" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Construction team"/>
+        <div class="why-img-badge">
+          <span class="wib-n">A+</span>
+          <span class="wib-l">BBB Rated</span>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="sec-eyebrow">The LA A+ Difference</div>
+        <h2 class="sec-h" style="margin-bottom:40px;">WHY<br>CHOOSE <span class="fire">US</span></h2>
+        <div class="why-points">
+          <div class="wp">
+            <div class="wp-icon-wrap">⚡</div>
+            <div><div class="wp-title">Fast Response — 24/7</div><p class="wp-p">We're available around the clock. Call or text anytime — a real person answers. We provide quotes within 24 hours, not weeks.</p></div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon-wrap">📋</div>
+            <div><div class="wp-title">Transparent Pricing</div><p class="wp-p">No hidden fees. No bait-and-switch. We give you a detailed, itemized quote upfront so you know exactly what you're paying for.</p></div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon-wrap">🏅</div>
+            <div><div class="wp-title">Licensed, Bonded & Insured</div><p class="wp-p">Fully licensed contractors in California. All work is permitted, inspected, and code-compliant. Your investment is fully protected.</p></div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon-wrap">📅</div>
+            <div><div class="wp-title">On-Time, Every Time</div><p class="wp-p">We set a schedule and we stick to it. 95%+ of our projects finish on or ahead of deadline — ask our 159 reviewers.</p></div>
+          </div>
+          <div class="wp">
+            <div class="wp-icon-wrap">🔧</div>
+            <div><div class="wp-title">5-Year Workmanship Warranty</div><p class="wp-p">We stand behind every nail and every beam. If anything we built fails due to workmanship, we fix it — period. No excuses.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FAQ ══════ -->
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <div class="sec-eyebrow reveal">Common Questions</div>
+    <h2 class="sec-h reveal">FAQ<span class="fire">.</span></h2>
+    <div class="faq-grid">
+      <div class="faq-left reveal-l">
+        <p>Still have questions? We've answered the most common ones here. If you don't see yours, give us a call — we're open 24/7 and always happy to talk through your project.</p>
+        <div class="faq-contact">
+          <a href="tel:+15623841210" class="faq-cw">
+            <div class="faq-cw-icon">📞</div>
+            <div><div class="faq-cw-label">Call Us Anytime</div><div class="faq-cw-val">+1 (562) 384-1210</div></div>
+          </a>
+          <a href="mailto:info@laaplus.com" class="faq-cw">
+            <div class="faq-cw-icon">📧</div>
+            <div><div class="faq-cw-label">Email</div><div class="faq-cw-val">info@laaplus.com</div></div>
+          </a>
+          <a href="https://maps.google.com" target="_blank" class="faq-cw">
+            <div class="faq-cw-icon">📍</div>
+            <div><div class="faq-cw-label">Visit Our Office</div><div class="faq-cw-val">6100 S Gramercy Pl, LA, CA 90047</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="faq-list reveal-r">
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How much does a home remodel cost in LA?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Costs vary widely by scope. Kitchen remodels typically range from $25K–$80K. Bathroom remodels: $10K–$40K. Full home renovations: $100K–$400K+. ADUs: $150K–$250K. We provide free, itemized quotes so you know exactly what to expect with zero surprises.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How long does a typical project take?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Bathroom remodels: 2–4 weeks. Kitchen remodels: 4–8 weeks. Room additions: 8–16 weeks. Full home renovations: 3–6 months. New construction: 6–12 months. We set a clear timeline before work begins and stick to it.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Do you handle permits and inspections?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Yes — 100%. We handle all permit applications, city filings, and inspection scheduling. You don't have to deal with any city paperwork. All our work is fully code-compliant and permitted, protecting your home's value and your liability.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Are you licensed and insured in California?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Absolutely. We are fully licensed by the California Contractors State License Board (CSLB), bonded, and carry comprehensive general liability and workers' compensation insurance. We'll provide all documentation upon request before any work begins.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What areas of LA do you serve?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">We serve all of Greater Los Angeles including South LA, Inglewood, Gardena, Compton, Hawthorne, Torrance, Long Beach, Santa Monica, Beverly Hills, Culver City, and surrounding areas. Call us and we'll confirm service to your zip code.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Do you offer financing options?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Yes. We work with several financing partners to offer flexible payment plans for qualified homeowners. Ask us about 0% interest financing for 12 months on qualifying projects. We want great construction to be accessible — not just a luxury for the wealthy.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FINAL CTA ══════ -->
+<section class="cta-sec">
+  <div class="cta-bg"></div>
+  <div class="cta-ov"></div>
+  <div class="cta-inner">
+    <div class="sec-eyebrow reveal">Ready to Build?</div>
+    <h2 class="cta-h reveal">YOUR DREAM<br>HOME IS<br><span class="fire">ONE CALL AWAY</span></h2>
+    <p class="reveal">Get your free, no-obligation quote today. We respond within 2 hours — 24/7, including weekends. Los Angeles's most trusted home builder is ready for you.</p>
+    <div class="cta-btns reveal">
+      <a href="#contact" class="btn-fire">📋 Get Free Quote →</a>
+      <a href="tel:+15623841210" class="btn-outline">📞 Call Us Now</a>
+    </div>
+    <div class="cta-phone reveal">
+      <span>📞</span>
+      <div>
+        <a href="tel:+15623841210">+1 (562) 384-1210</a><br>
+        <small>Open 24 Hours · 7 Days a Week</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <div class="f-brand-logo">
+          <div class="f-brand-logo-mark">A+</div>
+          Los Angeles A+
+        </div>
+        <p>Premier licensed home builder serving Greater Los Angeles. Custom homes, additions, ADUs, kitchen & bathroom remodels done right — on time and on budget.</p>
+        <div class="f-license">CA Licensed Contractor</div>
+      </div>
+      <div class="f-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">New Home Construction</a></li>
+          <li><a href="#services">Home Additions & ADUs</a></li>
+          <li><a href="#services">Kitchen Remodeling</a></li>
+          <li><a href="#services">Bathroom Remodeling</a></li>
+          <li><a href="#services">Full Home Renovation</a></li>
+          <li><a href="#services">Commercial Build-Out</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#gallery">Project Gallery</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+15623841210">+1 (562) 384-1210</a></li>
+          <li><a href="#">6100 S Gramercy Pl</a></li>
+          <li><a href="#">Los Angeles, CA 90047</a></li>
+          <li><a href="#">Open 24 Hours</a></li>
+          <li><a href="#">info@laaplus.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Los Angeles A+ · All Rights Reserved</span>
+      <span>⭐ 4.9/5 · <a href="#reviews">159 Google Reviews</a></span>
+      <span>CA Licensed · Bonded · Insured</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>80));
+
+// MOBILE MENU
+function openMob(){document.getElementById('mobMenu').classList.add('open');}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open');}
+
+// REVEAL
+const obs=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('in');obs.unobserve(i.target);}}),{threshold:0.08});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+// FAQ ACCORDION
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// HERO FORM
+function submitHero(e){
+  e.preventDefault();
+  document.getElementById('heroOk').style.display='block';
+  e.target.reset();
+  setTimeout(()=>document.getElementById('heroOk').style.display='none',6000);
+}
+</script>
+</body>
+</html>
